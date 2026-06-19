@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT4409 — Công nghệ Web và Dịch vụ trực tuyến</title>
+
+  <!-- favicon nhỏ dạng SVG, nhúng thẳng để không bị 404 khi chạy offline -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🎓</text></svg>">
+
+  <!-- thứ tự bắt buộc: w3.css -> style.css -> font -> script -->
+  <link rel="stylesheet" href="css/w3.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Font tiếng Việt. Nếu offline thì rơi về font hệ thống khai báo trong style.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script defer src="js/main.js"></script>
+</head>
+
+<body>
+
+  <!-- ============ THANH MENU TOP (cố định) ============ -->
+  <header class="w3-top">
+    <div class="w3-bar app-topbar w3-large">
+      <!-- Logo = mục home, mặc định hiển thị khi mở trang -->
+      <a href="#" class="w3-bar-item w3-button app-logo" data-section="home">
+        <span class="app-logo-mark" aria-hidden="true">🎓</span>
+        <span class="app-logo-text">IT4409</span>
+      </a>
+
+      <!-- các mục còn lại: ẩn trên màn nhỏ, gom vào menu xổ -->
+      <nav class="app-topnav w3-hide-small">
+        <a href="#" class="w3-bar-item w3-button" data-section="course">Thông tin môn học</a>
+        <a href="#" class="w3-bar-item w3-button" data-section="webtech">Các công nghệ Web</a>
+        <a href="#" class="w3-bar-item w3-button" data-section="student">Thông tin sinh viên</a>
+      </nav>
+
+      <!-- nút mở menu top trên điện thoại -->
+      <a href="#" class="w3-bar-item w3-button w3-right w3-hide-medium w3-hide-large app-burger"
+         id="btnTopNav" aria-label="Mở menu" aria-expanded="false">☰</a>
+    </div>
+
+    <!-- menu top dạng xổ dọc cho điện thoại -->
+    <nav id="topNavMobile" class="app-topnav-mobile w3-hide w3-hide-medium w3-hide-large">
+      <a href="#" class="w3-bar-item w3-button" data-section="home">Trang chủ</a>
+      <a href="#" class="w3-bar-item w3-button" data-section="course">Thông tin môn học</a>
+      <a href="#" class="w3-bar-item w3-button" data-section="webtech">Các công nghệ Web</a>
+      <a href="#" class="w3-bar-item w3-button" data-section="student">Thông tin sinh viên</a>
+    </nav>
+  </header>
+
+  <!-- ============ MỤC: TRANG CHỦ (home / logo) ============ -->
+  <section id="section-home" class="app-section">
+    <div class="app-shell">
+      <!-- menu trái riêng của mục home -->
+      <aside class="app-subnav">
+        <button class="w3-button app-subnav-toggle" data-toggle-sidebar aria-expanded="false">☰ Mục lục</button>
+        <div class="app-subnav-inner">
+          <h3 class="app-subnav-title">Trang chủ</h3>
+          <a href="#home-khaigiang" class="app-subnav-link">Thông tin khai giảng</a>
+          <a href="#home-semina" class="app-subnav-link">Semina &amp; doanh nghiệp</a>
+        </div>
+      </aside>
+
+      <div class="app-content">
+        <article id="home-khaigiang" class="w3-card app-article">
+          <h2 class="app-heading">Thông tin khai giảng học kỳ</h2>
+          <figure class="app-figure">
+            <img class="app-img"
+                 src="img/home-khaigiang-800.jpg"
+                 srcset="img/home-khaigiang-400.jpg 400w, img/home-khaigiang-800.jpg 800w, img/home-khaigiang-1200.jpg 1200w"
+                 sizes="(max-width: 768px) 100vw, 60vw"
+                 width="800" height="533" loading="lazy"
+                 alt="Ảnh minh hoạ buổi khai giảng học phần">
+            <!-- TODO: thay bằng ảnh khai giảng thật, giữ đủ 3 cỡ cho srcset -->
+            <figcaption>Buổi khai giảng và định hướng học phần đầu kỳ.</figcaption>
+          </figure>
+          <p>Học phần <strong>IT4409 — Công nghệ Web và Dịch vụ trực tuyến</strong> khai giảng vào tuần đầu
+            của học kỳ. Buổi đầu giảng viên giới thiệu đề cương, cách tính điểm, các mini project và lịch nộp bài.
+            Sinh viên nên cài sẵn trình duyệt, VS Code kèm extension Live Server để tiện thực hành.</p>
+          <p>Mọi thông báo chính thức được đăng trên hệ thống học liệu của lớp. Hãy theo dõi thường xuyên để
+            không bỏ lỡ mốc nộp bài.</p>
+
+          <aside class="app-ad">
+            <a href="https://www.freecodecamp.org/learn/2022/responsive-web-design/" target="_blank" rel="noopener">
+              <img src="img/ad-freecodecamp-240.jpg"
+                   srcset="img/ad-freecodecamp-240.jpg 240w, img/ad-freecodecamp-480.jpg 480w"
+                   sizes="(max-width: 768px) 50vw, 240px"
+                   width="240" height="180" loading="lazy"
+                   alt="Quảng cáo: khoá học Responsive Web Design miễn phí (freeCodeCamp)">
+            </a>
+            <span class="app-ad-tag">Quảng cáo</span>
+          </aside>
+        </article>
+
+        <article id="home-semina" class="w3-card app-article">
+          <h2 class="app-heading">Semina &amp; doanh nghiệp quan tâm</h2>
+          <figure class="app-figure">
+            <img class="app-img"
+                 src="img/home-semina-800.jpg"
+                 srcset="img/home-semina-400.jpg 400w, img/home-semina-800.jpg 800w, img/home-semina-1200.jpg 1200w"
+                 sizes="(max-width: 768px) 100vw, 60vw"
+                 width="800" height="533" loading="lazy"
+                 alt="Ảnh minh hoạ buổi semina chuyên đề Web">
+            <!-- TODO: thay bằng ảnh semina thật -->
+            <figcaption>Các buổi semina chuyên đề do CLB sinh viên tổ chức.</figcaption>
+          </figure>
+          <p>Trong kỳ học có một số buổi semina chuyên đề về công nghệ Web hiện đại, mời thêm khách mời từ
+            doanh nghiệp. Đây là dịp để sinh viên nắm xu hướng tuyển dụng và yêu cầu thực tế của nghề.</p>
+          <p>Nhiều công ty phần mềm quan tâm tới sinh viên làm tốt các mini project, vì sản phẩm cuối kỳ
+            gần với công việc thật: dựng giao diện, xử lý DOM, gọi API và tích hợp dịch vụ.</p>
+
+          <aside class="app-ad">
+            <a href="https://www.smashingmagazine.com/" target="_blank" rel="noopener">
+              <img src="img/ad-smashing-240.jpg"
+                   srcset="img/ad-smashing-240.jpg 240w, img/ad-smashing-480.jpg 480w"
+                   sizes="(max-width: 768px) 50vw, 240px"
+                   width="240" height="180" loading="lazy"
+                   alt="Quảng cáo: hội thảo &amp; bài viết công nghệ Web (Smashing Magazine)">
+            </a>
+            <span class="app-ad-tag">Quảng cáo</span>
+          </aside>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MỤC: THÔNG TIN MÔN HỌC (course) ============ -->
+  <!-- Nội dung học phần phải lấy đúng từ SIS HUST, ở đây để placeholder, không tự bịa -->
+  <section id="section-course" class="app-section w3-hide">
+    <div class="app-shell">
+      <aside class="app-subnav">
+        <button class="w3-button app-subnav-toggle" data-toggle-sidebar aria-expanded="false">☰ Mục lục</button>
+        <div class="app-subnav-inner">
+          <h3 class="app-subnav-title">Thông tin môn học</h3>
+          <a href="#course-vi" class="app-subnav-link">Mô tả học phần (Tiếng Việt)</a>
+          <a href="#course-en" class="app-subnav-link">Description &amp; Sách tham khảo</a>
+        </div>
+      </aside>
+
+      <div class="app-content">
+        <article id="course-vi" class="w3-card app-article">
+          <h2 class="app-heading">Mô tả tóm tắt học phần (Tiếng Việt)</h2>
+          <figure class="app-figure">
+            <img class="app-img"
+                 src="img/course-mota-800.jpg"
+                 srcset="img/course-mota-400.jpg 400w, img/course-mota-800.jpg 800w, img/course-mota-1200.jpg 1200w"
+                 sizes="(max-width: 768px) 100vw, 60vw"
+                 width="800" height="533" loading="lazy"
+                 alt="Ảnh minh hoạ mô tả học phần">
+            <figcaption>Tóm tắt nội dung và mục tiêu của học phần.</figcaption>
+          </figure>
+          <!-- Mô tả lấy từ đề cương IT4409 bản 2025.08.06 -->
+          <p>Học phần này trang bị cho sinh viên những kiến thức nền tảng và chuyên sâu để xây dựng,
+            phát triển các ứng dụng và dịch vụ trực tuyến trên môi trường web. Sau khi hoàn thành,
+            sinh viên có thể:</p>
+          <ul>
+            <li>Sử dụng thành thạo một ngôn ngữ lập trình như JavaScript, Java hoặc PHP để phát triển
+              các ứng dụng web trong nhiều lĩnh vực như hệ quản trị nội dung (CMS), cổng thông tin (Portal),
+              hay các ứng dụng điện tử (e-Commerce, e-Learning, e-Government, …).</li>
+            <li>Hiểu rõ và nắm vững các công nghệ web, nền tảng và framework hiện đang được sử dụng rộng rãi.</li>
+          </ul>
+          <p>Bên cạnh đó, học phần còn rèn luyện cho sinh viên kỹ năng làm việc nhóm, thuyết trình và
+            thái độ chuyên nghiệp, tạo nền tảng để tham gia các dự án hoặc làm việc tại các doanh nghiệp
+            phần mềm trong tương lai.</p>
+
+          <aside class="app-ad">
+            <a href="https://www.w3schools.com/" target="_blank" rel="noopener">
+              <img src="img/ad-w3schools-240.jpg"
+                   srcset="img/ad-w3schools-240.jpg 240w, img/ad-w3schools-480.jpg 480w"
+                   sizes="(max-width: 768px) 50vw, 240px"
+                   width="240" height="180" loading="lazy"
+                   alt="Quảng cáo: học HTML, CSS, JavaScript trên W3Schools">
+            </a>
+            <span class="app-ad-tag">Quảng cáo</span>
+          </aside>
+        </article>
+
+        <article id="course-en" class="w3-card app-article">
+          <h2 class="app-heading">Course description (English) &amp; Sách tham khảo</h2>
+          <figure class="app-figure">
+            <img class="app-img"
+                 src="img/course-sach-800.jpg"
+                 srcset="img/course-sach-400.jpg 400w, img/course-sach-800.jpg 800w, img/course-sach-1200.jpg 1200w"
+                 sizes="(max-width: 768px) 100vw, 60vw"
+                 width="800" height="533" loading="lazy"
+                 alt="Ảnh minh hoạ sách tham khảo">
+            <figcaption>Danh mục sách tham khảo của học phần.</figcaption>
+          </figure>
+          <h3 class="app-subheading">Mô tả tóm tắt (English)</h3>
+          <p>This course provides students with both foundational and advanced knowledge to design and
+            develop web-based applications and online services. Upon completion, students will be able to:</p>
+          <ul>
+            <li>Proficiently use a programming language such as JavaScript, Java, or PHP to develop web
+              applications in various domains, including content management systems (CMS), portals, and
+              electronic applications (e-Commerce, e-Learning, e-Government, etc.).</li>
+            <li>Gain a solid understanding of widely adopted web technologies, platforms, and frameworks.</li>
+          </ul>
+          <p>In addition, the course enhances students' teamwork, presentation skills, and professional
+            attitudes, providing a strong foundation for participating in projects or pursuing careers in
+            software companies in the future.</p>
+
+          <h3 class="app-subheading">Sách tham khảo</h3>
+          <p><strong>Tài liệu bắt buộc:</strong></p>
+          <ol>
+            <li>Slide bài giảng.</li>
+          </ol>
+          <p><strong>Tài liệu tham khảo:</strong></p>
+          <ol>
+            <li>Jennifer Niederst Robbins. <em>Learning Web Design: A Beginner's Guide to HTML, CSS,
+              JavaScript, and Web Graphics</em>. O'Reilly Media, 5th Edition, 2018.</li>
+            <li>Kogent Learning Solutions Inc. <em>Web Technologies: HTML, Javascript, PHP, Java, JSP,
+              XML and More, Black Book</em>. Dreamtech Press, 2008.</li>
+            <li>Jeffrey Zeldman. <em>Designing with Web Standards</em>. New Riders Publishing, 3rd Edition, 2009.</li>
+          </ol>
+
+          <aside class="app-ad">
+            <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">
+              <img src="img/ad-mdn-240.jpg"
+                   srcset="img/ad-mdn-240.jpg 240w, img/ad-mdn-480.jpg 480w"
+                   sizes="(max-width: 768px) 50vw, 240px"
+                   width="240" height="180" loading="lazy"
+                   alt="Quảng cáo: tài liệu tham khảo Web trên MDN Web Docs">
+            </a>
+            <span class="app-ad-tag">Quảng cáo</span>
+          </aside>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MỤC: CÁC CÔNG NGHỆ WEB (webtech) ============ -->
+  <section id="section-webtech" class="app-section w3-hide">
+    <div class="app-shell">
+      <aside class="app-subnav">
+        <button class="w3-button app-subnav-toggle" data-toggle-sidebar aria-expanded="false">☰ Mục lục</button>
+        <div class="app-subnav-inner">
+          <h3 class="app-subnav-title">Các công nghệ Web</h3>
+          <a href="#webtech-frontend" class="app-subnav-link">HTML · CSS · JavaScript</a>
+          <a href="#webtech-backend" class="app-subnav-link">PHP · JSP · Ajax · SOA</a>
+        </div>
+      </aside>
+
+      <div class="app-content">
+        <article id="webtech-frontend" class="w3-card app-article">
+          <h2 class="app-heading">HTML, CSS và JavaScript</h2>
+          <figure class="app-figure">
+            <img class="app-img"
+                 src="img/webtech-frontend-800.jpg"
+                 srcset="img/webtech-frontend-400.jpg 400w, img/webtech-frontend-800.jpg 800w, img/webtech-frontend-1200.jpg 1200w"
+                 sizes="(max-width: 768px) 100vw, 60vw"
+                 width="800" height="533" loading="lazy"
+                 alt="Minh hoạ ba công nghệ nền tảng phía client">
+            <figcaption>Bộ ba nền tảng phía client của một trang web.</figcaption>
+          </figure>
+          <p><strong>HTML</strong> (HyperText Markup Language) là ngôn ngữ đánh dấu mô tả cấu trúc trang:
+            tiêu đề, đoạn văn, danh sách, bảng, liên kết, biểu mẫu. HTML5 bổ sung các thẻ ngữ nghĩa như
+            <code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code>, <code>footer</code>
+            giúp trang dễ đọc với cả người dùng lẫn công cụ tìm kiếm.</p>
+          <p><strong>CSS</strong> (Cascading Style Sheets) chịu trách nhiệm trình bày: màu sắc, font, khoảng cách,
+            bố cục. Với Flexbox, Grid và media query, CSS cho phép một trang hiển thị tốt trên desktop, máy tính bảng
+            và điện thoại mà không cần đổi HTML — đó chính là thiết kế responsive.</p>
+          <p><strong>JavaScript</strong> là ngôn ngữ lập trình chạy trong trình duyệt, làm trang trở nên động:
+            bắt sự kiện, thay đổi nội dung, gọi máy chủ qua Ajax/Fetch. JavaScript thao tác trang thông qua DOM
+            và là nền tảng cho mọi framework hiện đại như React hay Vue.</p>
+
+          <aside class="app-ad">
+            <a href="https://www.w3schools.com/html/" target="_blank" rel="noopener">
+              <img src="img/ad-w3schools-240.jpg"
+                   srcset="img/ad-w3schools-240.jpg 240w, img/ad-w3schools-480.jpg 480w"
+                   sizes="(max-width: 768px) 50vw, 240px"
+                   width="240" height="180" loading="lazy"
+                   alt="Quảng cáo: tự học HTML cơ bản trên W3Schools">
+            </a>
+            <span class="app-ad-tag">Quảng cáo</span>
+          </aside>
+        </article>
+
+        <article id="webtech-backend" class="w3-card app-article">
+          <h2 class="app-heading">PHP, JSP, Ajax, DOM, XML, SOA và an toàn web</h2>
+          <figure class="app-figure">
+            <img class="app-img"
+                 src="img/webtech-backend-800.jpg"
+                 srcset="img/webtech-backend-400.jpg 400w, img/webtech-backend-800.jpg 800w, img/webtech-backend-1200.jpg 1200w"
+                 sizes="(max-width: 768px) 100vw, 60vw"
+                 width="800" height="533" loading="lazy"
+                 alt="Minh hoạ các công nghệ phía máy chủ và tích hợp">
+            <figcaption>Các công nghệ phía máy chủ và mô hình tích hợp dịch vụ.</figcaption>
+          </figure>
+          <p><strong>PHP</strong> là ngôn ngữ kịch bản chạy trên máy chủ, sinh ra HTML trả về cho trình duyệt;
+            rất phổ biến nhờ dễ triển khai và kho mã nguồn mở lớn (WordPress, Laravel). <strong>JSP</strong>
+            (JavaServer Pages) là công nghệ tương đương trong hệ sinh thái Java: nhúng mã Java vào trang và được
+            biên dịch thành servlet khi chạy.</p>
+          <p><strong>Ajax</strong> cho phép trang gọi máy chủ ở chế độ nền và cập nhật một phần giao diện mà không
+            tải lại toàn trang; ngày nay thường dùng <code>fetch</code> hoặc <code>XMLHttpRequest</code>.
+            <strong>DOM</strong> (Document Object Model) là mô hình cây biểu diễn trang để JavaScript đọc và sửa
+            từng phần tử. <strong>XML</strong> là định dạng dữ liệu có cấu trúc dùng để trao đổi giữa các hệ thống,
+            bên cạnh JSON ngày càng được ưa chuộng.</p>
+          <p><strong>SOA</strong> (Service-Oriented Architecture) là kiến trúc chia hệ thống thành các dịch vụ độc lập,
+            giao tiếp qua các giao thức chuẩn (SOAP, REST) để dễ tái sử dụng và mở rộng. <strong>An toàn web</strong>
+            là phần không thể thiếu: chống XSS, CSRF, SQL Injection, dùng HTTPS, kiểm tra đầu vào và quản lý phiên
+            đăng nhập an toàn.</p>
+
+          <aside class="app-ad">
+            <a href="https://www.php.net/" target="_blank" rel="noopener">
+              <img src="img/ad-php-240.jpg"
+                   srcset="img/ad-php-240.jpg 240w, img/ad-php-480.jpg 480w"
+                   sizes="(max-width: 768px) 50vw, 240px"
+                   width="240" height="180" loading="lazy"
+                   alt="Quảng cáo: PHP — ngôn ngữ lập trình web phía máy chủ (php.net)">
+            </a>
+            <span class="app-ad-tag">Quảng cáo</span>
+          </aside>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MỤC: THÔNG TIN SINH VIÊN (student / CV) ============ -->
+  <!-- Thông tin cá nhân để placeholder, sinh viên tự điền, không bịa -->
+  <section id="section-student" class="app-section w3-hide">
+    <div class="app-shell">
+      <aside class="app-subnav">
+        <button class="w3-button app-subnav-toggle" data-toggle-sidebar aria-expanded="false">☰ Mục lục</button>
+        <div class="app-subnav-inner">
+          <h3 class="app-subnav-title">Thông tin sinh viên</h3>
+          <a href="#student-cv" class="app-subnav-link">Hồ sơ (CV)</a>
+          <a href="#student-skill" class="app-subnav-link">Kinh nghiệm &amp; Sở thích</a>
+        </div>
+      </aside>
+
+      <div class="app-content">
+        <article id="student-cv" class="w3-card app-article">
+          <h2 class="app-heading">Hồ sơ sinh viên (CV)</h2>
+          <div class="app-cv">
+            <img class="app-avatar"
+                 src="img/avatar-200.jpg"
+                 srcset="img/avatar-200.jpg 200w, img/avatar.jpg 400w"
+                 sizes="(max-width: 768px) 40vw, 200px"
+                 width="200" height="200" loading="lazy"
+                 alt="Ảnh chân dung sinh viên">
+            <!-- TODO: thay img/avatar.jpg và img/avatar-200.jpg bằng ảnh thật của sinh viên -->
+            <ul class="app-cv-info w3-ul">
+              <li><strong>Họ tên:</strong> [HO_TEN]</li>
+              <li><strong>Mã số sinh viên:</strong> [MSSV]</li>
+              <li><strong>Email:</strong> [EMAIL]</li>
+            </ul>
+          </div>
+          <p>Trang hồ sơ này dùng để xác nhận đúng người làm bài, tránh nộp bài của bạn khác.
+            Sinh viên điền đầy đủ thông tin thật và thay ảnh chân dung trước khi nộp.</p>
+
+          <aside class="app-ad">
+            <a href="https://www.vietnamworks.com/" target="_blank" rel="noopener">
+              <img src="img/ad-vietnamworks-240.jpg"
+                   srcset="img/ad-vietnamworks-240.jpg 240w, img/ad-vietnamworks-480.jpg 480w"
+                   sizes="(max-width: 768px) 50vw, 240px"
+                   width="240" height="180" loading="lazy"
+                   alt="Quảng cáo: tìm việc làm &amp; thực tập IT trên VietnamWorks">
+            </a>
+            <span class="app-ad-tag">Quảng cáo</span>
+          </aside>
+        </article>
+
+        <article id="student-skill" class="w3-card app-article">
+          <h2 class="app-heading">Kinh nghiệm Web &amp; Sở thích</h2>
+          <figure class="app-figure">
+            <img class="app-img"
+                 src="img/student-skill-800.jpg"
+                 srcset="img/student-skill-400.jpg 400w, img/student-skill-800.jpg 800w, img/student-skill-1200.jpg 1200w"
+                 sizes="(max-width: 768px) 100vw, 60vw"
+                 width="800" height="533" loading="lazy"
+                 alt="Minh hoạ kinh nghiệm làm việc với Web">
+            <figcaption>Tóm tắt kỹ năng và kinh nghiệm làm việc với Web.</figcaption>
+          </figure>
+          <h3 class="app-subheading">Kinh nghiệm làm việc với Web</h3>
+          <p>[KINH_NGHIEM_WEB]</p>
+          <!-- TODO: liệt kê kinh nghiệm thật: dự án, công nghệ đã dùng, vai trò -->
+          <h3 class="app-subheading">Sở thích</h3>
+          <p>[SO_THICH]</p>
+          <!-- TODO: điền sở thích thật của sinh viên -->
+
+          <aside class="app-ad">
+            <a href="https://www.vietnamworks.com/" target="_blank" rel="noopener">
+              <img src="img/ad-vietnamworks-240.jpg"
+                   srcset="img/ad-vietnamworks-240.jpg 240w, img/ad-vietnamworks-480.jpg 480w"
+                   sizes="(max-width: 768px) 50vw, 240px"
+                   width="240" height="180" loading="lazy"
+                   alt="Quảng cáo: cơ hội việc làm &amp; thực tập lập trình web">
+            </a>
+            <span class="app-ad-tag">Quảng cáo</span>
+          </aside>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER (chung cho mọi mục) ============ -->
+  <footer class="app-footer">
+    <div class="app-footer-inner">
+      <div>
+        <h4>IT4409 — Công nghệ Web &amp; Dịch vụ trực tuyến</h4>
+        <p>Lớp IT4409E (166184) · Trường Đại học Bách khoa Hà Nội</p>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <p>Email: lop-it4409e@example.com<br>Địa chỉ: D9-501, ĐHBK Hà Nội</p>
+      </div>
+      <div>
+        <h4>Về trang này</h4>
+        <p>Mini project #1 — trang tĩnh responsive.<br>Powered by W3.CSS.</p>
+      </div>
+    </div>
+    <div class="app-footer-bottom">© 2026 · Bài tập môn IT4409 · Powered by W3.CSS</div>
+  </footer>
+
+</body>
+</html>
+
